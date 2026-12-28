@@ -57,7 +57,7 @@ git clone https://github.com/rakeshkumar0804/spidey-reminder.git
 cd spidey-reminder
 
 # 2. Install required Python packages
-python -m pip install PyQt5 Pillow pywin32
+python -m pip install -r requirements.txt
 
 # 3. Launch the desktop application
 python companion.py
@@ -140,3 +140,11 @@ The output binary will be generated at `dist/SpideyReminder.exe`.
 
 - **Issue Tracker**: Report bugs or feature requests on [GitHub Issues](https://github.com/rakeshkumar0804/spidey-reminder/issues).
 - **License Status**: No `LICENSE` file is currently included in this repository. Spider-Man character artwork and character rights remain the property of their respective copyright holders.
+
+## Tests
+
+Static smoke tests (no PyQt5 or Windows required):
+
+```powershell
+python -m unittest discover -s tests
+```
