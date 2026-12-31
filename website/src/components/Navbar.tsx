@@ -65,9 +65,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
           {/* Mobile Menu Toggle */}
           <div className="flex sm:hidden">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-stone-700 hover:bg-stone-200/50 transition-colors"
-              aria-label="Toggle menu"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -77,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-[#FAF8F5] px-6 pt-3 pb-6 space-y-4 border-b border-stone-200/40">
+        <div id="mobile-menu" className="sm:hidden bg-[#FAF8F5] px-6 pt-3 pb-6 space-y-4 border-b border-stone-200/40">
           <a
             href="/"
             onClick={(e) => handleNav('/', e)}

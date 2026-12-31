@@ -54,18 +54,22 @@ export const Faq: React.FC = () => {
                 className="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm transition-all"
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-lg text-slate-900 hover:text-red-600 transition-colors"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${
                       isOpen ? 'transform rotate-180 text-red-500' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-stone-100 pt-4">
+                  <div id={`faq-panel-${idx}`} className="px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-stone-100 pt-4">
                     {faq.a}
                   </div>
                 )}
